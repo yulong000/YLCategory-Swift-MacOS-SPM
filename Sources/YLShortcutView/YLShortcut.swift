@@ -27,6 +27,18 @@ public class YLShortcut: NSObject, NSSecureCoding, NSCopying {
         self.init(keyCode: event.keyCode, modifierFlags: event.modifierFlags)
     }
     
+    /// 录制与校验共用的功能键范围。
+    static let functionKeys: Set<Int> = [
+        kVK_F1, kVK_F2, kVK_F3, kVK_F4, kVK_F5, kVK_F6, kVK_F7, kVK_F8, kVK_F9, kVK_F10,
+        kVK_F11, kVK_F12, kVK_F13, kVK_F14, kVK_F15, kVK_F16, kVK_F17, kVK_F18, kVK_F19, kVK_F20
+    ]
+
+    // MARK: 仅录制功能键时忽略系统附带的 Fn 标记，保留原有构造和存储格式
+    convenience init(recordingKeyCode keyCode: UInt16, modifierFlags: NSEvent.ModifierFlags) {
+        let flags = Self.functionKeys.contains(Int(keyCode)) ? modifierFlags.subtracting(.function) : modifierFlags
+        self.init(keyCode: keyCode, modifierFlags: flags)
+    }
+
     // MARK: - 常用字符串获取
     
     // MARK: 按键字符串, eg: `5` in `⌘5`
@@ -53,6 +65,7 @@ public class YLShortcut: NSObject, NSSecureCoding, NSCopying {
         case kVK_F17:                   return "F17"
         case kVK_F18:                   return "F18"
         case kVK_F19:                   return "F19"
+        case kVK_F20:                   return "F20"
         case kVK_Space:                 return "Space"
         case kVK_Escape:                return "⎋"
         case kVK_Delete:                return "⌫"
@@ -177,6 +190,7 @@ public class YLShortcut: NSObject, NSSecureCoding, NSCopying {
         case kVK_F17:           return "F17"
         case kVK_F18:           return "F18"
         case kVK_F19:           return "F19"
+        case kVK_F20:           return "F20"
         case kVK_Space:         return "Space"
         case kVK_Escape:        return "⎋"
         case kVK_Delete:        return "⌫"

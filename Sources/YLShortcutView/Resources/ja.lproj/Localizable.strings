@@ -10,6 +10,8 @@
 "Set shortcut keys" = "ショートカットキーを設定";
 "Click to edit" = "クリックして編集";
 "Enter shortcut keys" = "ショートカットキーを入力";
+"Set keys" = "キーを設定";
+"Press keys" = "キーを入力";
 "Delete shortcut" = "ショートカットを削除";
 "End editing" = "編集を終了";
 "Shortcut has been registered by system" = "ショートカットはシステムによって登録されています";

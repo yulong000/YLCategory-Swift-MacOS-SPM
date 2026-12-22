@@ -54,21 +54,33 @@ public class YLShortcutManager {
     
     // MARK: - 注册
     
+    /// 按系统默认方式注册快捷键
+    @discardableResult
+    public func register(_ shortcut: YLShortcut, action handler: @escaping () -> Void) -> Bool {
+        register(shortcut, exclusive: false, action: handler)
+    }
+
     /// 注册快捷键
     /// - Parameters:
     ///   - shortcut: 快捷键
+    ///   - exclusive: 使用系统独占注册，拒绝其他进程独占的同一组合
     ///   - handler: 回调
     /// - Returns: 是否注册成功
+    // 旧项目直接引用 manager.register 时优先匹配原有方法。
+    @_disfavoredOverload
     @discardableResult
-    public func register(_ shortcut: YLShortcut, action handler: @escaping () -> Void) -> Bool {
-        if let hotkey = YLHotKey(shortcut: shortcut) {
+    public func register(_ shortcut: YLShortcut, exclusive: Bool, action handler: @escaping () -> Void) -> Bool {
+        var status: OSStatus = noErr
+        if let hotkey = YLHotKey(shortcut: shortcut, exclusive: exclusive, status: &status) {
             hotkey.action = handler
             hotKeys[shortcut] = hotkey
             return true
         }
         // 注册失败，检查是否是因为含有Option键
         let flags = shortcut.modifierFlags.intersection(.deviceIndependentFlagsMask)
-        guard flags == .option || flags == [.option, .shift], optionModifierInvalidInCurrentSystem() else { return false }
+        guard !exclusive || status != eventHotKeyExistsErr,
+              flags == .option || flags == [.option, .shift],
+              optionModifierInvalidInCurrentSystem() else { return false }
         if accessibilityIsEnabled() {
             // 辅助功能权限已打开
             guard registerKeyDownSource() else { return false }
@@ -117,10 +129,14 @@ public class YLShortcutManager {
     
     // MARK: - 暂停和恢复
     
+    // MARK: 判断是否已被调用方暂停
+    func isMonitorPaused(_ shortcut: YLShortcut) -> Bool {
+        ignoreHotKeys.contains { $0 == shortcut }
+    }
+
     /// 暂停监听某个快捷键
     public func pauseMonitor(_ shortcut: YLShortcut) {
-        let isIgnore = ignoreHotKeys.contains { $0 == shortcut }
-        if !isIgnore {
+        if !isMonitorPaused(shortcut) {
             ignoreHotKeys.append(shortcut)
         }
     }
@@ -155,8 +171,7 @@ public class YLShortcutManager {
         let keyCode = Int(shortcut.keyCode)
         let modifiers = shortcut.modifierFlags
         
-        let functionKeys: Set<Int> = [kVK_F1, kVK_F2, kVK_F3, kVK_F4, kVK_F5, kVK_F6, kVK_F7, kVK_F8, kVK_F9, kVK_F10, kVK_F11, kVK_F12, kVK_F13, kVK_F14, kVK_F15, kVK_F16, kVK_F17, kVK_F18, kVK_F19, kVK_F20]
-        if functionKeys.contains(keyCode) {
+        if YLShortcut.functionKeys.contains(keyCode) {
             return true
         }
         let hasModifierFlags: Bool = modifiers.rawValue > 0
@@ -368,8 +383,7 @@ public class YLShortcutManager {
         let status = GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID), nil, MemoryLayout<EventHotKeyID>.size(ofValue: hotKeyID), nil, &hotKeyID)
         guard status == noErr, hotKeyID.signature == YLHotKeySignature else { return }
         hotKeys.forEach { shortcut, hotKey in
-            let isIgnore = ignoreHotKeys.contains { $0 == shortcut }
-            guard !isIgnore, hotKeyID.id == hotKey.carbonID else { return }
+            guard !isMonitorPaused(shortcut), hotKeyID.id == hotKey.carbonID else { return }
             DispatchQueue.main.async {
                 hotKey.action?()
             }
@@ -381,8 +395,7 @@ public class YLShortcutManager {
         hotKeys.forEach { shortcut, hotKey in
             guard keyCode == shortcut.keyCode else { return }
             if YLModifierFlagsEqual(cgFlags: flags, nsFlags: shortcut.modifierFlags) {
-                let isIgnore = ignoreHotKeys.contains { $0 == shortcut }
-                guard !isIgnore, let action = hotKey.action else { return }
+                guard !isMonitorPaused(shortcut), let action = hotKey.action else { return }
                 // 关闭提示音
                 if !volumeChanged {
                     volumeValue = getSystemVolume()
@@ -439,13 +452,15 @@ fileprivate class YLHotKey {
         self.carbonID = 0
     }
     
-    convenience init?(shortcut: YLShortcut) {
+    convenience init?(shortcut: YLShortcut, exclusive: Bool, status: inout OSStatus) {
         self.init()
         CarbonHotKeyID += 1
         self.carbonID = CarbonHotKeyID
         
         let hotKeyID = EventHotKeyID(signature: YLHotKeySignature, id: carbonID)
-        let status = RegisterEventHotKey(shortcut.carbonKeyCode, shortcut.carbonFlags, hotKeyID, GetEventDispatcherTarget(), 0, &hotKeyRef)
+        let options = exclusive ? UInt32(kEventHotKeyExclusive) : 0
+        status = RegisterEventHotKey(shortcut.carbonKeyCode, shortcut.carbonFlags, hotKeyID,
+                                     GetEventDispatcherTarget(), options, &hotKeyRef)
         if status != noErr {
             return nil
         }
