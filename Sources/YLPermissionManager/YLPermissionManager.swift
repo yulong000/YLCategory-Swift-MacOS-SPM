@@ -150,7 +150,9 @@ public class YLPermissionManager: NSObject {
         switch type {
         case .accessibility:
             flag = getPrivacyAccessibilityIsEnabled()
-            if #available(macOS 27.0, *) {
+            if #available(macOS 27.3, *) {
+                tips = "System & App Protection Override Tips"
+            } else if #available(macOS 27.0, *) {
                 tips = "Device Control and Data Access Tips"
             } else {
                 tips = "Accessibility Tips"

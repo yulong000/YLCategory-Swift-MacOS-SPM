@@ -12,6 +12,7 @@
 "View permission setting tutorial" = "アクセス権の設定方法を見る >>";
 "Accessibility permission authorization" = "「アクセシビリティ」のアクセスを許可";
 "Device Control and Data Access permission authorization" = "「デバイスの制御とデータへのアクセス」を許可";
+"System & App Protection Override permission authorization" = "「システムとアプリの保護のオーバーライド」を許可";
 "Screen recording permission authorization" = "「画面収録とシステムオーディオ録音」を許可";
 "Full disk access authorization" = "「フルディスクアクセス」を許可";
 "Authorize" = "許可";
@@ -20,6 +21,7 @@
 "Kind tips" = "注意";
 "Accessibility Tips" = "%@ を使用するには、「アクセシビリティ」でアクセスを許可してください。すでに許可されている場合は、リストからアプリを削除し、再度追加してください。";
 "Device Control and Data Access Tips" = "%@ を使用するには、「デバイスの制御とデータへのアクセス」でアクセスを許可してください。すでに許可されている場合は、リストからアプリを削除し、再度追加してください。";
+"System & App Protection Override Tips" = "%@ を使用するには、「システムとアプリの保護のオーバーライド」でアクセスを許可してください。すでに許可されている場合は、リストからアプリを削除し、再度追加してください。";
 "ScreenCapture Tips" = "%@ を使用するには、「画面収録とシステムオーディオ録音」でアクセスを許可してください。すでに許可されている場合は、リストからアプリを削除し、再度追加してください。";
 "Full disk access Tips" = "%@ を使用するには、「フルディスクアクセス」でアクセスを許可してください。すでに許可されている場合は、リストからアプリを削除し、再度追加してください。";
 "To Authorize" = "アクセス権の設定を開く";

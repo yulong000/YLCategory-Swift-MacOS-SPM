@@ -12,6 +12,7 @@
 "View permission setting tutorial" = "권한 설정 방법 보기 >>";
 "Accessibility permission authorization" = "‘손쉬운 사용’ 권한 허용";
 "Device Control and Data Access permission authorization" = "‘기기 제어 및 데이터 접근’ 권한 허용";
+"System & App Protection Override permission authorization" = "‘시스템 및 앱 보호 무시’ 권한 허용";
 "Screen recording permission authorization" = "‘화면 및 시스템 오디오 녹음’ 권한 허용";
 "Full disk access authorization" = "‘전체 디스크 접근 권한’ 허용";
 "Authorize" = "허용";
@@ -20,6 +21,7 @@
 "Kind tips" = "안내";
 "Accessibility Tips" = "%@ 앱을 사용하려면 ‘손쉬운 사용’에서 접근을 허용해 주세요. 이미 허용으로 표시된다면 목록에서 앱을 제거한 후 다시 추가해 주세요.";
 "Device Control and Data Access Tips" = "%@ 앱을 사용하려면 ‘기기 제어 및 데이터 접근’에서 접근을 허용해 주세요. 이미 허용으로 표시된다면 목록에서 앱을 제거한 후 다시 추가해 주세요.";
+"System & App Protection Override Tips" = "%@ 앱을 사용하려면 ‘시스템 및 앱 보호 무시’에서 접근을 허용해 주세요. 이미 허용으로 표시된다면 목록에서 앱을 제거한 후 다시 추가해 주세요.";
 "ScreenCapture Tips" = "%@ 앱을 사용하려면 ‘화면 및 시스템 오디오 녹음’에서 접근을 허용해 주세요. 이미 허용으로 표시된다면 목록에서 앱을 제거한 후 다시 추가해 주세요.";
 "Full disk access Tips" = "%@ 앱을 사용하려면 ‘전체 디스크 접근 권한’에서 접근을 허용해 주세요. 이미 허용으로 표시된다면 목록에서 앱을 제거한 후 다시 추가해 주세요.";
 "To Authorize" = "권한 설정 열기";

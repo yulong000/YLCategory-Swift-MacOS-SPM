@@ -12,6 +12,7 @@
 "View permission setting tutorial" = "Voir le tutoriel de configuration des autorisations >>";
 "Accessibility permission authorization" = "Autoriser l’accès à « Accessibilité »";
 "Device Control and Data Access permission authorization" = "Autoriser l’accès à « Contrôle de l’appareil et accès aux données »";
+"System & App Protection Override permission authorization" = "Autoriser l’accès à « Contournement des protections du système et des apps »";
 "Screen recording permission authorization" = "Autoriser l’accès à « Enregistrement de l’écran et des sons du système »";
 "Full disk access authorization" = "Autoriser l’accès à « Accès complet au disque »";
 "Authorize" = "Autoriser";
@@ -20,6 +21,7 @@
 "Kind tips" = "Remarque";
 "Accessibility Tips" = "Pour utiliser %@, autorisez l’app dans « Accessibilité ». Si elle apparaît déjà comme autorisée, retirez-la de la liste, puis ajoutez-la de nouveau.";
 "Device Control and Data Access Tips" = "Pour utiliser %@, autorisez l’app dans « Contrôle de l’appareil et accès aux données ». Si elle apparaît déjà comme autorisée, retirez-la de la liste, puis ajoutez-la de nouveau.";
+"System & App Protection Override Tips" = "Pour utiliser %@, autorisez l’app dans « Contournement des protections du système et des apps ». Si elle apparaît déjà comme autorisée, retirez-la de la liste, puis ajoutez-la de nouveau.";
 "ScreenCapture Tips" = "Pour utiliser %@, autorisez l’app dans « Enregistrement de l’écran et des sons du système ». Si elle apparaît déjà comme autorisée, retirez-la de la liste, puis ajoutez-la de nouveau.";
 "Full disk access Tips" = "Pour utiliser %@, autorisez l’app dans « Accès complet au disque ». Si elle apparaît déjà comme autorisée, retirez-la de la liste, puis ajoutez-la de nouveau.";
 "To Authorize" = "Ouvrir les réglages d’autorisation";

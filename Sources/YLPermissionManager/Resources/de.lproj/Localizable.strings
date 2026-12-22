@@ -12,6 +12,7 @@
 "View permission setting tutorial" = "Anleitung zum Einrichten der Berechtigungen ansehen >>";
 "Accessibility permission authorization" = "Berechtigung für „Bedienungshilfen“ erteilen";
 "Device Control and Data Access permission authorization" = "Berechtigung für „Gerätesteuerung und Datenzugriff“ erteilen";
+"System & App Protection Override permission authorization" = "Berechtigung für „System- und App-Schutz außer Kraft setzen“ erteilen";
 "Screen recording permission authorization" = "Berechtigung für „Aufnahme von Bildschirm & Systemaudio“ erteilen";
 "Full disk access authorization" = "„Festplattenvollzugriff“ erlauben";
 "Authorize" = "Erlauben";
@@ -20,6 +21,7 @@
 "Kind tips" = "Hinweis";
 "Accessibility Tips" = "Erlaube %@ den Zugriff unter „Bedienungshilfen“. Ist der Zugriff bereits aktiviert, entferne die App aus der Liste und füge sie erneut hinzu.";
 "Device Control and Data Access Tips" = "Erlaube %@ den Zugriff unter „Gerätesteuerung und Datenzugriff“. Ist der Zugriff bereits aktiviert, entferne die App aus der Liste und füge sie erneut hinzu.";
+"System & App Protection Override Tips" = "Erlaube %@ den Zugriff unter „System- und App-Schutz außer Kraft setzen“. Ist der Zugriff bereits aktiviert, entferne die App aus der Liste und füge sie erneut hinzu.";
 "ScreenCapture Tips" = "Erlaube %@ den Zugriff unter „Aufnahme von Bildschirm & Systemaudio“. Ist der Zugriff bereits aktiviert, entferne die App aus der Liste und füge sie erneut hinzu.";
 "Full disk access Tips" = "Erlaube %@ den Zugriff unter „Festplattenvollzugriff“. Ist der Zugriff bereits aktiviert, entferne die App aus der Liste und füge sie erneut hinzu.";
 "To Authorize" = "Berechtigungseinstellungen öffnen";

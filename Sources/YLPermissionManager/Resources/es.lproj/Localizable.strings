@@ -12,6 +12,7 @@
 "View permission setting tutorial" = "Ver el tutorial de configuración de permisos >>";
 "Accessibility permission authorization" = "Conceder el permiso de «Accesibilidad»";
 "Device Control and Data Access permission authorization" = "Conceder el permiso de «Control de dispositivos y acceso a datos»";
+"System & App Protection Override permission authorization" = "Conceder el permiso de «Anulación de la protección del sistema y las apps»";
 "Screen recording permission authorization" = "Conceder el permiso de «Grabación de pantalla y del audio del sistema»";
 "Full disk access authorization" = "Conceder «Acceso total al disco»";
 "Authorize" = "Permitir";
@@ -20,6 +21,7 @@
 "Kind tips" = "Nota";
 "Accessibility Tips" = "Para usar %@, permite su acceso en «Accesibilidad». Si la app ya aparece como autorizada, quítala de la lista y vuelve a añadirla.";
 "Device Control and Data Access Tips" = "Para usar %@, permite su acceso en «Control de dispositivos y acceso a datos». Si la app ya aparece como autorizada, quítala de la lista y vuelve a añadirla.";
+"System & App Protection Override Tips" = "Para usar %@, permite su acceso en «Anulación de la protección del sistema y las apps». Si la app ya aparece como autorizada, quítala de la lista y vuelve a añadirla.";
 "ScreenCapture Tips" = "Para usar %@, permite su acceso en «Grabación de pantalla y del audio del sistema». Si la app ya aparece como autorizada, quítala de la lista y vuelve a añadirla.";
 "Full disk access Tips" = "Para usar %@, permite su acceso en «Acceso total al disco». Si la app ya aparece como autorizada, quítala de la lista y vuelve a añadirla.";
 "To Authorize" = "Abrir los ajustes de permisos";

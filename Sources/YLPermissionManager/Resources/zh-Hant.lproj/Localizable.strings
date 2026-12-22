@@ -12,6 +12,7 @@
 "View permission setting tutorial" = "觀看權限設定教學 >>";
 "Accessibility permission authorization" = "授予「輔助使用」權限";
 "Device Control and Data Access permission authorization" = "授予「裝置控制和資料取用」權限";
+"System & App Protection Override permission authorization" = "授予「系統與 App 保護覆寫」權限";
 "Screen recording permission authorization" = "授予「螢幕與系統錄音」權限";
 "Full disk access authorization" = "授予「完全取用磁碟」權限";
 "Authorize" = "授權";
@@ -20,6 +21,7 @@
 "Kind tips" = "提醒";
 "Accessibility Tips" = "使用 %@ 前，請授予「輔助使用」權限。若已顯示為允許，請從列表中移除該 App，再重新加入。";
 "Device Control and Data Access Tips" = "使用 %@ 前，請授予「裝置控制和資料取用」權限。若已顯示為允許，請從列表中移除該 App，再重新加入。";
+"System & App Protection Override Tips" = "使用 %@ 前，請授予「系統與 App 保護覆寫」權限。若已顯示為允許，請從列表中移除該 App，再重新加入。";
 "ScreenCapture Tips" = "使用 %@ 前，請授予「螢幕與系統錄音」權限。若已顯示為允許，請從列表中移除該 App，再重新加入。";
 "Full disk access Tips" = "使用 %@ 前，請授予「完全取用磁碟」權限。若已顯示為允許，請從列表中移除該 App，再重新加入。";
 "To Authorize" = "前往授權";
