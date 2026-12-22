@@ -46,4 +46,28 @@ public extension NSImage {
         guard let cgImage = context.makeImage() else { return NSImage(size: size) }
         return NSImage(cgImage: cgImage, size: size)
     }
+
+    // MARK: - 显示尺寸
+
+    /// 返回指定显示尺寸（点）的副本，保留图像表示和模板属性，不重绘位图。
+    /// 尺寸无效时返回原尺寸的副本。需要改变实际像素时使用 resize(_:)。
+    func sized(to size: NSSize) -> NSImage {
+        guard let image = copy() as? NSImage, image !== self else { return self }
+        guard size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0 else { return image }
+        image.size = size
+        return image
+    }
+
+    // MARK: 指定显示宽度，等比例计算高度
+    func sized(width: CGFloat) -> NSImage {
+        guard size.width > 0 else { return sized(to: size) }
+        return sized(to: NSSize(width: width, height: width * (size.height / size.width)))
+    }
+
+    // MARK: 指定显示高度，等比例计算宽度
+    func sized(height: CGFloat) -> NSImage {
+        guard size.height > 0 else { return sized(to: size) }
+        return sized(to: NSSize(width: height * (size.width / size.height), height: height))
+    }
 }
