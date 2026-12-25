@@ -211,6 +211,37 @@ public class YLShortcut: NSObject, NSSecureCoding, NSCopying {
         }
     }
     
+    // MARK: AppKit 菜单使用单个按键字符，空格和功能键不能直接传入显示名称
+    public var menuKeyEquivalent: String {
+        let special: NSEvent.SpecialKey
+        switch Int(keyCode) {
+        case kVK_Space: return " "
+        case kVK_Escape: return "\u{1B}"
+        case kVK_Return: special = .carriageReturn
+        case kVK_Tab: special = .tab
+        case kVK_Delete: special = .backspace
+        case kVK_ForwardDelete: special = .deleteForward
+        case kVK_ANSI_KeypadEnter: special = .enter
+        case kVK_LeftArrow: special = .leftArrow
+        case kVK_RightArrow: special = .rightArrow
+        case kVK_UpArrow: special = .upArrow
+        case kVK_DownArrow: special = .downArrow
+        case kVK_Home: special = .home
+        case kVK_End: special = .end
+        case kVK_PageUp: special = .pageUp
+        case kVK_PageDown: special = .pageDown
+        case kVK_Help: special = .help
+        default:
+            let key = keyCodeStringForKeyEquivalent
+            if key.hasPrefix("F"), let number = Int(key.dropFirst()), (1...20).contains(number),
+               let scalar = UnicodeScalar(NSEvent.SpecialKey.f1.rawValue + number - 1) {
+                return String(scalar)
+            }
+            return key
+        }
+        return String(special.unicodeScalar)
+    }
+
     public var carbonKeyCode: UInt32 { keyCode == NSNotFound ? 0 : UInt32(keyCode) }
     public var carbonFlags: UInt32 {
         var carbonFlags: Int = 0
